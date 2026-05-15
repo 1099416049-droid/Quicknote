@@ -59,7 +59,10 @@
       "PowerShell(Get-ChildItem -Path \"C:\\\\Program Files\\\\dotnet\\\\dotnet.exe\" -ErrorAction SilentlyContinue | Select-Object FullName; Get-ChildItem -Path \"$env:LOCALAPPDATA\\\\Microsoft\\\\dotnet\\\\dotnet.exe\" -ErrorAction SilentlyContinue | Select-Object FullName)",
       "PowerShell(Set-Location \"D:\\\\8 Claude-workspace\\\\QuickNote-worktree\"; $git = \"D:\\\\5 生产力工具\\\\GIT\\\\Git\\\\bin\\\\git.exe\"; & $git add App.xaml MainWindow.xaml MainWindow.xaml.cs Views/; & $git commit -m \"feat: add MainWindow three-column layout\")",
       "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); dotnet build 2>&1)",
-      "PowerShell(git commit -m \"fix: remove invalid LineHeight property from ContentInput style\")"
+      "PowerShell(git commit -m \"fix: remove invalid LineHeight property from ContentInput style\")",
+      "PowerShell(if \\(-not \\(Test-Path \"D:\\\\8 Claude-workspace\\\\QuickNote-worktree\\\\Views\\\\Controls\"\\)\\) { New-Item -ItemType Directory -Force -Path \"D:\\\\8 Claude-workspace\\\\QuickNote-worktree\\\\Views\\\\Controls\" }; if \\(-not \\(Test-Path \"D:\\\\8 Claude-workspace\\\\QuickNote-worktree\\\\ViewModels\"\\)\\) { New-Item -ItemType Directory -Force -Path \"D:\\\\8 Claude-workspace\\\\QuickNote-worktree\\\\ViewModels\" }; Write-Output \"Directories ready\")",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); cd \"D:\\\\8 Claude-workspace\\\\QuickNote-worktree\"; dotnet build 2>&1)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); cd \"D:\\\\8 Claude-workspace\\\\QuickNote-worktree\"; git add -A; git commit -m \"feat: add FloatingWindow with ball, tabs, and note detail panel\" 2>&1)"
     ]
   }
 }
