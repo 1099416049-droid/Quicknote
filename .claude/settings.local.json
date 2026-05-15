@@ -44,7 +44,10 @@
       "PowerShell(if \\(Test-Path \"C:\\\\Program Files\\\\dotnet\\\\dotnet.exe\"\\) { Write-Output \"C:\\\\Program Files\\\\dotnet\\\\dotnet.exe\" } elseif \\(Test-Path \"$env:USERPROFILE\\\\.dotnet\\\\dotnet.exe\"\\) { Write-Output \"$env:USERPROFILE\\\\.dotnet\\\\dotnet.exe\" } else { Get-ChildItem -Path \"C:\\\\Program Files\\\\dotnet\\\\dotnet.exe\" -ErrorAction SilentlyContinue; Get-ChildItem -Path \"$env:LOCALAPPDATA\\\\Microsoft\\\\dotnet\\\\dotnet.exe\" -ErrorAction SilentlyContinue })",
       "PowerShell(& \"C:\\\\Program Files\\\\dotnet\\\\dotnet.exe\" build \"D:\\\\8 Claude-workspace\\\\QuickNote-worktree\\\\QuickNote.csproj\" 2>&1)",
       "PowerShell(& \"D:\\\\5 ����������\\\\Git\\\\Git\\\\bin\\\\git.exe\" -C \"D:\\\\8 Claude-workspace\\\\QuickNote-worktree\" add -A)",
-      "PowerShell(& \"D:\\\\5 ����������\\\\Git\\\\Git\\\\bin\\\\git.exe\" -C \"D:\\\\8 Claude-workspace\\\\QuickNote-worktree\" commit -m \"feat: add data models and database context\")"
+      "PowerShell(& \"D:\\\\5 ����������\\\\Git\\\\Git\\\\bin\\\\git.exe\" -C \"D:\\\\8 Claude-workspace\\\\QuickNote-worktree\" commit -m \"feat: add data models and database context\")",
+      "PowerShell(if \\(-not \\(Test-Path \"D:\\\\8 Claude-workspace\\\\QuickNote-worktree\\\\Services\"\\)\\) { New-Item -ItemType Directory -Path \"D:\\\\8 Claude-workspace\\\\QuickNote-worktree\\\\Services\" -Force; Write-Host \"Created\" } else { Write-Host \"Exists\" })",
+      "PowerShell(Get-Command dotnet -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source; if \\(-not $?\\) { if \\(Test-Path \"C:\\\\Program Files\\\\dotnet\\\\dotnet.exe\"\\) { Write-Host \"C:\\\\Program Files\\\\dotnet\\\\dotnet.exe\" }; if \\(Test-Path \"$env:ProgramFiles\\\\dotnet\\\\dotnet.exe\"\\) { Write-Host \"$env:ProgramFiles\\\\dotnet\\\\dotnet.exe\" } })",
+      "PowerShell(& \"D:\\\\5 ����������\\\\Git\\\\Git\\\\bin\\\\git.exe\" -C \"D:\\\\8 Claude-workspace\\\\QuickNote-worktree\" commit -m \"feat: add core services \\(Note, Encryption, Settings\\)\")"
     ]
   }
 }
