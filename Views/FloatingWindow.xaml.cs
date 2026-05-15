@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Input;
+using QuickNote.Helpers;
 using QuickNote.Models;
 using QuickNote.ViewModels;
 
@@ -45,10 +46,18 @@ public partial class FloatingWindow : Window
     private void ClosePanel_Click(object sender, RoutedEventArgs e)
     {
         var vm = DataContext as FloatingViewModel;
-        vm?.CollapseCommand.Execute(null);
-        SetBallSize();
-        ExpandedPanel.Visibility = Visibility.Collapsed;
-        BallControl.Visibility = Visibility.Visible;
+        if (vm == null) return;
+
+        AnimationHelper.FadeOut(ExpandedPanel, 150, () =>
+        {
+            Dispatcher.Invoke(() =>
+            {
+                vm.CollapseCommand.Execute(null);
+                SetBallSize();
+                ExpandedPanel.Visibility = Visibility.Collapsed;
+                BallControl.Visibility = Visibility.Visible;
+            });
+        });
     }
 
     private void OpenMainWindow_Click(object sender, RoutedEventArgs e)
@@ -77,10 +86,16 @@ public partial class FloatingWindow : Window
         var vm = DataContext as FloatingViewModel;
         if (vm != null && vm.IsExpanded)
         {
-            vm.CollapseCommand.Execute(null);
-            SetBallSize();
-            ExpandedPanel.Visibility = Visibility.Collapsed;
-            BallControl.Visibility = Visibility.Visible;
+            AnimationHelper.FadeOut(ExpandedPanel, 120, () =>
+            {
+                Dispatcher.Invoke(() =>
+                {
+                    vm.CollapseCommand.Execute(null);
+                    SetBallSize();
+                    ExpandedPanel.Visibility = Visibility.Collapsed;
+                    BallControl.Visibility = Visibility.Visible;
+                });
+            });
         }
     }
 
@@ -90,5 +105,7 @@ public partial class FloatingWindow : Window
         Width = 380; Height = 520;
         BallControl.Visibility = Visibility.Collapsed;
         ExpandedPanel.Visibility = Visibility.Visible;
+        AnimationHelper.ElasticGrow(ExpandedPanel, 0.7, 1.0, 300);
+        AnimationHelper.FadeIn(ExpandedPanel, 200);
     }
 }

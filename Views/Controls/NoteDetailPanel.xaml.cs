@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using Newtonsoft.Json;
+using QuickNote.Helpers;
 using QuickNote.Models;
 using QuickNote.ViewModels;
 using QuickNote.Views;
@@ -40,6 +41,7 @@ public partial class NoteDetailPanel : System.Windows.Controls.UserControl
             }
             catch { panel.MetaBlock.Text = ""; }
             panel.ContentBlock.Text = note.Content;
+            panel.Dispatcher.BeginInvoke(() => AnimationHelper.SlideFromRight(panel, 360, 250));
         }
     }
 
