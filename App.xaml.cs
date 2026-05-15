@@ -164,6 +164,9 @@ public partial class App : Application
                             {
                                 FloatingWindow.SetExpandedSize();
                             });
+                            if (!FloatingWindow.IsVisible)
+                                FloatingWindow.Show();
+                            FloatingWindow.Activate();
                         }
                     }
                 }

@@ -8,8 +8,6 @@ namespace QuickNote.Views;
 
 public partial class FloatingWindow : Window
 {
-    private bool _isDragging;
-
     public FloatingWindow()
     {
         InitializeComponent();
@@ -35,10 +33,7 @@ public partial class FloatingWindow : Window
             var vm = DataContext as FloatingViewModel;
             if (vm != null && !vm.IsExpanded && e.ClickCount == 1)
             {
-                // Start drag on hold
-                _isDragging = true;
                 DragMove();
-                _isDragging = false;
             }
         };
     }
@@ -73,7 +68,24 @@ public partial class FloatingWindow : Window
 
     private void NoteCard_Click(object sender, RoutedEventArgs e)
     {
-        if (e.OriginalSource is FrameworkElement el && el.DataContext is Note note)
+        // Find the NoteCard that was clicked
+        Note? note = null;
+        if (e.OriginalSource is FrameworkElement el)
+        {
+            // Walk up the visual tree to find the NoteCard
+            var current = el;
+            while (current != null)
+            {
+                if (current.DataContext is Note n)
+                {
+                    note = n;
+                    break;
+                }
+                current = current.Parent as FrameworkElement;
+            }
+        }
+
+        if (note != null)
         {
             var vm = DataContext as FloatingViewModel;
             vm?.ShowNoteDetailCommand.Execute(note);

@@ -34,6 +34,12 @@ public partial class MainWindow : Window
         Hide();
     }
 
+    protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
+    {
+        e.Cancel = true;
+        Hide();
+    }
+
     private void NoteCard_Click(object sender, MouseButtonEventArgs e)
     {
         if (sender is FrameworkElement element && element.Tag is Note note)
