@@ -22,3 +22,5 @@ packages/
 # OS
 .DS_Store
 Thumbs.db
+publish/
+.claude/

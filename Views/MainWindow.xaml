@@ -10,9 +10,6 @@
         WindowStyle="None"
         ResizeMode="CanResizeWithGrip">
 
-    <Window.DataContext>
-        <vm:MainViewModel/>
-    </Window.DataContext>
 
     <Grid>
         <Grid.RowDefinitions>

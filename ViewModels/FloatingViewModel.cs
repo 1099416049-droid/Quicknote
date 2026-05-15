@@ -83,8 +83,9 @@ public partial class FloatingViewModel : ObservableObject
     }
 
     [RelayCommand]
-    public void SwitchTab(int tabIndex)
+    public void SwitchTab(string tabIndexStr)
     {
+        if (!int.TryParse(tabIndexStr, out var tabIndex)) return;
         SelectedTab = tabIndex;
         IsShowingDetail = false;
     }
