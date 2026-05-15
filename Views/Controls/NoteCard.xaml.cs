@@ -4,7 +4,7 @@ using QuickNote.Models;
 
 namespace QuickNote.Views.Controls;
 
-public partial class NoteCard : UserControl
+public partial class NoteCard : System.Windows.Controls.UserControl
 {
     public static readonly DependencyProperty NoteProperty =
         DependencyProperty.Register("Note", typeof(Note), typeof(NoteCard));

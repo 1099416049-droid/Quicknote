@@ -7,7 +7,7 @@ using QuickNote.Views;
 
 namespace QuickNote.Views.Controls;
 
-public partial class NoteDetailPanel : UserControl
+public partial class NoteDetailPanel : System.Windows.Controls.UserControl
 {
     public static readonly DependencyProperty NoteProperty =
         DependencyProperty.Register("Note", typeof(Note), typeof(NoteDetailPanel),

@@ -4,7 +4,7 @@ using QuickNote.ViewModels;
 
 namespace QuickNote.Views.Controls;
 
-public partial class FloatingBall : UserControl
+public partial class FloatingBall : System.Windows.Controls.UserControl
 {
     public FloatingBall()
     {
